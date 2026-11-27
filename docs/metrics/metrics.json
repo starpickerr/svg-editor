@@ -3,7 +3,7 @@
   "target": "p2",
   "sourceFingerprint": {
     "before": "4a9ade4297dffc9d6b65553dd9c87388e9fc802ff49651f198d9a266234cfbea",
-    "after": "8a805c5e52966b426896f5c30e812b4a656021572ee7e5ef5ada07a794ccbf75"
+    "after": "c9ec19084e4b02b5f6a9b011e5ad77c8169e9505c6ca59b4eb043ae61271b2c2"
   },
   "summary": [
     {
@@ -32,13 +32,13 @@
         "complexity": 4
       },
       "after": {
-        "files": 4,
-        "lines": 185,
+        "files": 5,
+        "lines": 198,
         "complexity": 89
       },
       "delta": {
-        "files": 3,
-        "lines": 172,
+        "files": 4,
+        "lines": 185,
         "complexity": 85
       }
     },
@@ -50,14 +50,14 @@
         "complexity": 0
       },
       "after": {
-        "files": 5,
-        "lines": 132,
-        "complexity": 48
+        "files": 18,
+        "lines": 332,
+        "complexity": 124
       },
       "delta": {
-        "files": 5,
-        "lines": 132,
-        "complexity": 48
+        "files": 18,
+        "lines": 332,
+        "complexity": 124
       }
     },
     {
@@ -83,7 +83,7 @@
     {
       "path": "src/cli/Arguments.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "命令参数数量与数值读取",
       "lines": 17,
       "functions": 6,
       "complexity": 9,
@@ -92,7 +92,7 @@
     {
       "path": "src/cli/CliSession.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "行输入分词与错误输出",
       "lines": 18,
       "functions": 1,
       "complexity": 4,
@@ -101,7 +101,7 @@
     {
       "path": "src/cli/CommandRouter.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "注册命令分发与结果契约",
       "lines": 119,
       "functions": 37,
       "complexity": 45,
@@ -110,7 +110,7 @@
     {
       "path": "src/cli/TextRenderer.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "树、属性明细和独立标签组合",
       "lines": 28,
       "functions": 6,
       "complexity": 11,
@@ -119,7 +119,7 @@
     {
       "path": "src/cli/Tokenizer.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "引号、转义与注释分词",
       "lines": 20,
       "functions": 1,
       "complexity": 14,
@@ -128,7 +128,7 @@
     {
       "path": "src/commands/AddToCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "归属迁移编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -137,7 +137,7 @@
     {
       "path": "src/commands/CreateCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "创建子树编辑事务",
       "lines": 11,
       "functions": 2,
       "complexity": 3,
@@ -146,7 +146,7 @@
     {
       "path": "src/commands/DeleteCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "删除子树编辑事务",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -155,7 +155,7 @@
     {
       "path": "src/commands/EditCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "文档副本事务与前后快照",
       "lines": 28,
       "functions": 4,
       "complexity": 6,
@@ -164,7 +164,7 @@
     {
       "path": "src/commands/Editor.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "当前文档、保存点及 undo/redo 历史",
       "lines": 52,
       "functions": 7,
       "complexity": 11,
@@ -173,7 +173,7 @@
     {
       "path": "src/commands/GroupCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "收编成组编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -182,7 +182,7 @@
     {
       "path": "src/commands/MoveCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "平移编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -191,7 +191,7 @@
     {
       "path": "src/commands/ReorderCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "同级绘制顺序编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 3,
@@ -200,7 +200,7 @@
     {
       "path": "src/commands/ScaleCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "缩放编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -209,7 +209,7 @@
     {
       "path": "src/commands/SetCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "属性处理器分派、冲突与默认白名单",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -218,7 +218,7 @@
     {
       "path": "src/commands/UngroupCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "解组编辑事务",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -227,7 +227,7 @@
     {
       "path": "src/main.ts",
       "category": "装配处",
-      "responsibility": "公共 API 或程序入口",
+      "responsibility": "启动装配与 REPL 生命周期",
       "lines": 13,
       "functions": 2,
       "complexity": 4,
@@ -236,7 +236,7 @@
     {
       "path": "src/model/Circle.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "圆领域图形",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -245,7 +245,7 @@
     {
       "path": "src/model/Ellipse.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "椭圆领域图形",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -254,7 +254,7 @@
     {
       "path": "src/model/GeometryShape.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "数值几何字段、移动与缩放",
       "lines": 66,
       "functions": 18,
       "complexity": 31,
@@ -263,7 +263,7 @@
     {
       "path": "src/model/Group.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "有序子树与容器统一操作",
       "lines": 40,
       "functions": 9,
       "complexity": 18,
@@ -272,7 +272,7 @@
     {
       "path": "src/model/Line.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "线段领域图形",
       "lines": 10,
       "functions": 3,
       "complexity": 3,
@@ -281,7 +281,7 @@
     {
       "path": "src/model/Rect.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "矩形领域图形",
       "lines": 9,
       "functions": 2,
       "complexity": 2,
@@ -290,7 +290,7 @@
     {
       "path": "src/model/Shape.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "图形抽象、样式与多态操作",
       "lines": 71,
       "functions": 19,
       "complexity": 31,
@@ -299,7 +299,7 @@
     {
       "path": "src/model/ShapeFactory.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "注册类型的创建与读回恢复",
       "lines": 27,
       "functions": 3,
       "complexity": 5,
@@ -308,7 +308,7 @@
     {
       "path": "src/model/SvgDocument.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "画布、全局 id 与层级编辑",
       "lines": 120,
       "functions": 29,
       "complexity": 50,
@@ -317,7 +317,7 @@
     {
       "path": "src/model/Text.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "文本内容与坐标",
       "lines": 30,
       "functions": 9,
       "complexity": 10,
@@ -326,7 +326,7 @@
     {
       "path": "src/model/Values.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "标识、参数和数值约束",
       "lines": 28,
       "functions": 5,
       "complexity": 13,
@@ -335,7 +335,7 @@
     {
       "path": "src/svg/SvgCodec.ts",
       "category": "内核",
-      "responsibility": "SVG 读写",
+      "responsibility": "XML 解析、全局 id 检查与序列化",
       "lines": 111,
       "functions": 18,
       "complexity": 48,
@@ -344,7 +344,7 @@
     {
       "path": "src/svg/SvgFileStore.ts",
       "category": "内核",
-      "responsibility": "SVG 读写",
+      "responsibility": "文件读入与原子保存",
       "lines": 32,
       "functions": 2,
       "complexity": 7,
@@ -355,7 +355,7 @@
     {
       "path": "plugins/builtin-commands/BuiltinCommand.ts",
       "category": "插件",
-      "responsibility": "builtin-commands 插件",
+      "responsibility": "内置 CLI 行为的命令对象",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -364,7 +364,7 @@
     {
       "path": "plugins/builtin-commands/BuiltinCommands.ts",
       "category": "插件",
-      "responsibility": "builtin-commands 插件",
+      "responsibility": "原有命令表、参数与文件路径语义",
       "lines": 89,
       "functions": 35,
       "complexity": 41,
@@ -373,7 +373,7 @@
     {
       "path": "plugins/builtin-commands/BuiltinCommandsPlugin.ts",
       "category": "插件",
-      "responsibility": "builtin-commands 插件",
+      "responsibility": "注册原有命令表",
       "lines": 7,
       "functions": 1,
       "complexity": 1,
@@ -382,7 +382,7 @@
     {
       "path": "plugins/builtin-shapes/BuiltinShapeProvider.ts",
       "category": "插件",
-      "responsibility": "builtin-shapes 插件",
+      "responsibility": "标准领域图形的创建适配",
       "lines": 14,
       "functions": 2,
       "complexity": 3,
@@ -391,16 +391,133 @@
     {
       "path": "plugins/builtin-shapes/BuiltinShapesPlugin.ts",
       "category": "插件",
-      "responsibility": "builtin-shapes 插件",
+      "responsibility": "注册六种标准图形",
       "lines": 15,
       "functions": 1,
       "complexity": 1,
       "blob": "b3f6b3ad0a47d225ed07c60bd95bfee0a99e1691"
     },
     {
+      "path": "plugins/dir/DirCommand.ts",
+      "category": "插件",
+      "responsibility": "目录命令、排序和用户错误",
+      "lines": 21,
+      "functions": 5,
+      "complexity": 11,
+      "blob": "3d4f23dd006c94a82326d791128a0dd9bdc69691"
+    },
+    {
+      "path": "plugins/dir/DirPlugin.ts",
+      "category": "插件",
+      "responsibility": "装配并注册 dir",
+      "lines": 8,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "5a63eb84f93d419978d220d97f09b9d3d0b458e2"
+    },
+    {
+      "path": "plugins/dir/DirectoryAccess.ts",
+      "category": "插件",
+      "responsibility": "目录访问目标接口",
+      "lines": 5,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "1bf3b59827423d2daa88e081e4d116962c60a7d2"
+    },
+    {
+      "path": "plugins/dir/NodeDirectoryAdapter.ts",
+      "category": "插件",
+      "responsibility": "Node 文件系统对象适配器",
+      "lines": 10,
+      "functions": 3,
+      "complexity": 6,
+      "blob": "e0a63e190838fe97ec58a06fe0f52c7fb3f41e1c"
+    },
+    {
+      "path": "plugins/shape-box/Box.ts",
+      "category": "插件",
+      "responsibility": "复合图形模板与必要部件保护",
+      "lines": 47,
+      "functions": 17,
+      "complexity": 24,
+      "blob": "679b00747baf42a5c7fe41dbb38a56be4aafcf8f"
+    },
+    {
+      "path": "plugins/shape-box/BoxAttributes.ts",
+      "category": "插件",
+      "responsibility": "box fill 和 label 领域语义",
+      "lines": 13,
+      "functions": 2,
+      "complexity": 7,
+      "blob": "72980410807431f5325d9e3fc101d98d90dfa663"
+    },
+    {
+      "path": "plugins/shape-box/BoxPlugin.ts",
+      "category": "插件",
+      "responsibility": "注册 box 图形、属性和标签",
+      "lines": 13,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "71edab4a9fdd2da2b78dba426765f0c21ae70b63"
+    },
+    {
+      "path": "plugins/shape-box/BoxProvider.ts",
+      "category": "插件",
+      "responsibility": "box 创建与结构验证读回",
+      "lines": 18,
+      "functions": 2,
+      "complexity": 5,
+      "blob": "7f444960889fea05aa929d7171c891ae4e25b5b3"
+    },
+    {
+      "path": "plugins/shape-box/BoxTypeLabel.ts",
+      "category": "插件",
+      "responsibility": "box 树行的类型标签",
+      "lines": 7,
+      "functions": 1,
+      "complexity": 2,
+      "blob": "544cd25e937274cb202e3bac317920c5c935b486"
+    },
+    {
+      "path": "plugins/stats/StatsCommand.ts",
+      "category": "插件",
+      "responsibility": "深度优先叶子与容器统计",
+      "lines": 18,
+      "functions": 2,
+      "complexity": 5,
+      "blob": "bc90a4999f1f976b3f755885f0e8e82dc21448a2"
+    },
+    {
+      "path": "plugins/stats/StatsPlugin.ts",
+      "category": "插件",
+      "responsibility": "注册 stats",
+      "lines": 7,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "6d1a523ffbb1ad2c7adbdb17b48eb1f61824dc7b"
+    },
+    {
+      "path": "plugins/tree-star/ModifiedStar.ts",
+      "category": "插件",
+      "responsibility": "保存点内容指纹与祖先脏标签",
+      "lines": 26,
+      "functions": 5,
+      "complexity": 12,
+      "blob": "bc3e3c22d835053e16d1bdf49fb60fed9f180331"
+    },
+    {
+      "path": "plugins/tree-star/TreeStarPlugin.ts",
+      "category": "插件",
+      "responsibility": "注册独立星号标签",
+      "lines": 7,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "24ba7691cb736eb14d99e9eb0637239ce6925f24"
+    },
+    {
       "path": "src/api.ts",
       "category": "内核",
-      "responsibility": "公共 API 或程序入口",
+      "responsibility": "插件公共 API 导出",
       "lines": 26,
       "functions": 0,
       "complexity": 0,
@@ -409,7 +526,7 @@
     {
       "path": "src/cli/Arguments.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "命令参数数量与数值读取",
       "lines": 17,
       "functions": 6,
       "complexity": 9,
@@ -418,7 +535,7 @@
     {
       "path": "src/cli/CliSession.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "行输入分词与错误输出",
       "lines": 18,
       "functions": 2,
       "complexity": 5,
@@ -427,7 +544,7 @@
     {
       "path": "src/cli/CommandRouter.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "注册命令分发与结果契约",
       "lines": 19,
       "functions": 4,
       "complexity": 8,
@@ -436,7 +553,7 @@
     {
       "path": "src/cli/TextRenderer.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "树、属性明细和独立标签组合",
       "lines": 41,
       "functions": 9,
       "complexity": 17,
@@ -445,7 +562,7 @@
     {
       "path": "src/cli/Tokenizer.ts",
       "category": "内核",
-      "responsibility": "命令交互与文本呈现",
+      "responsibility": "引号、转义与注释分词",
       "lines": 20,
       "functions": 1,
       "complexity": 14,
@@ -454,7 +571,7 @@
     {
       "path": "src/commands/AddToCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "归属迁移编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -463,7 +580,7 @@
     {
       "path": "src/commands/CreateCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "创建子树编辑事务",
       "lines": 11,
       "functions": 2,
       "complexity": 3,
@@ -472,7 +589,7 @@
     {
       "path": "src/commands/DeleteCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "删除子树编辑事务",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -481,7 +598,7 @@
     {
       "path": "src/commands/EditCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "文档副本事务与前后快照",
       "lines": 29,
       "functions": 4,
       "complexity": 6,
@@ -490,7 +607,7 @@
     {
       "path": "src/commands/Editor.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "当前文档、保存点及 undo/redo 历史",
       "lines": 60,
       "functions": 9,
       "complexity": 14,
@@ -499,7 +616,7 @@
     {
       "path": "src/commands/GroupCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "收编成组编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -508,7 +625,7 @@
     {
       "path": "src/commands/MoveCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "平移编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -517,7 +634,7 @@
     {
       "path": "src/commands/ReorderCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "同级绘制顺序编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 3,
@@ -526,7 +643,7 @@
     {
       "path": "src/commands/ScaleCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "缩放编辑事务",
       "lines": 10,
       "functions": 2,
       "complexity": 2,
@@ -535,7 +652,7 @@
     {
       "path": "src/commands/SetCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "属性处理器分派、冲突与默认白名单",
       "lines": 15,
       "functions": 3,
       "complexity": 5,
@@ -544,7 +661,7 @@
     {
       "path": "src/commands/UngroupCommand.ts",
       "category": "内核",
-      "responsibility": "编辑事务与历史",
+      "responsibility": "解组编辑事务",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -553,7 +670,7 @@
     {
       "path": "src/extensions/AttributeHandler.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "领域属性处理契约",
       "lines": 8,
       "functions": 0,
       "complexity": 0,
@@ -562,7 +679,7 @@
     {
       "path": "src/extensions/Command.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "CLI 命令扩展契约",
       "lines": 9,
       "functions": 0,
       "complexity": 0,
@@ -571,7 +688,7 @@
     {
       "path": "src/extensions/CommandContext.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "插件公开服务端口",
       "lines": 35,
       "functions": 0,
       "complexity": 0,
@@ -580,7 +697,7 @@
     {
       "path": "src/extensions/ExtensionRegistry.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "扩展注册、结构验证与原子安装",
       "lines": 59,
       "functions": 15,
       "complexity": 30,
@@ -589,7 +706,7 @@
     {
       "path": "src/extensions/Plugin.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "插件、清单和暂存注册上下文契约",
       "lines": 19,
       "functions": 0,
       "complexity": 0,
@@ -598,7 +715,7 @@
     {
       "path": "src/extensions/ShapeProvider.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "图形创建与恢复契约",
       "lines": 8,
       "functions": 0,
       "complexity": 0,
@@ -607,7 +724,7 @@
     {
       "path": "src/extensions/TreeDecorator.ts",
       "category": "内核",
-      "responsibility": "公开扩展契约与注册",
+      "responsibility": "结构树单行标签契约",
       "lines": 13,
       "functions": 0,
       "complexity": 0,
@@ -616,16 +733,25 @@
     {
       "path": "src/host/Assembly.ts",
       "category": "装配处",
-      "responsibility": "插件装配与加载",
-      "lines": 52,
-      "functions": 10,
-      "complexity": 15,
-      "blob": "b120d02f061a8b542c7bf25691676471d49eb7ce"
+      "responsibility": "内置能力与配置装配",
+      "lines": 51,
+      "functions": 9,
+      "complexity": 14,
+      "blob": "33816fda835c2e781af313b3a93dcc5970fd12c2"
+    },
+    {
+      "path": "src/host/CodePlugins.ts",
+      "category": "装配处",
+      "responsibility": "仅方式 A 使用的可选插件组合根",
+      "lines": 14,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "7d0f1f3ff1f974afe21087a1072b9b9627af3044"
     },
     {
       "path": "src/host/PluginHost.ts",
       "category": "装配处",
-      "responsibility": "插件装配与加载",
+      "responsibility": "暂存激活、清单对照与回滚",
       "lines": 50,
       "functions": 8,
       "complexity": 30,
@@ -634,7 +760,7 @@
     {
       "path": "src/host/PluginLoader.ts",
       "category": "装配处",
-      "responsibility": "插件装配与加载",
+      "responsibility": "通用模块解析与配置加载",
       "lines": 68,
       "functions": 7,
       "complexity": 39,
@@ -643,7 +769,7 @@
     {
       "path": "src/main.ts",
       "category": "装配处",
-      "responsibility": "公共 API 或程序入口",
+      "responsibility": "启动装配与 REPL 生命周期",
       "lines": 15,
       "functions": 2,
       "complexity": 5,
@@ -652,7 +778,7 @@
     {
       "path": "src/model/Circle.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "圆领域图形",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -661,7 +787,7 @@
     {
       "path": "src/model/Ellipse.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "椭圆领域图形",
       "lines": 7,
       "functions": 2,
       "complexity": 2,
@@ -670,7 +796,7 @@
     {
       "path": "src/model/GeometryShape.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "数值几何字段、移动与缩放",
       "lines": 66,
       "functions": 18,
       "complexity": 31,
@@ -679,7 +805,7 @@
     {
       "path": "src/model/Group.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "有序子树与容器统一操作",
       "lines": 41,
       "functions": 10,
       "complexity": 19,
@@ -688,7 +814,7 @@
     {
       "path": "src/model/Line.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "线段领域图形",
       "lines": 10,
       "functions": 3,
       "complexity": 3,
@@ -697,7 +823,7 @@
     {
       "path": "src/model/Rect.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "矩形领域图形",
       "lines": 9,
       "functions": 2,
       "complexity": 2,
@@ -706,7 +832,7 @@
     {
       "path": "src/model/Shape.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "图形抽象、样式与多态操作",
       "lines": 75,
       "functions": 22,
       "complexity": 35,
@@ -715,7 +841,7 @@
     {
       "path": "src/model/ShapeFactory.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "注册类型的创建与读回恢复",
       "lines": 27,
       "functions": 7,
       "complexity": 13,
@@ -724,7 +850,7 @@
     {
       "path": "src/model/SvgDocument.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "画布、全局 id 与层级编辑",
       "lines": 130,
       "functions": 30,
       "complexity": 53,
@@ -733,7 +859,7 @@
     {
       "path": "src/model/Text.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "文本内容与坐标",
       "lines": 30,
       "functions": 9,
       "complexity": 10,
@@ -742,7 +868,7 @@
     {
       "path": "src/model/Values.ts",
       "category": "内核",
-      "responsibility": "图形与文档领域行为",
+      "responsibility": "标识、参数和数值约束",
       "lines": 28,
       "functions": 5,
       "complexity": 13,
@@ -751,7 +877,7 @@
     {
       "path": "src/svg/SvgCodec.ts",
       "category": "内核",
-      "responsibility": "SVG 读写",
+      "responsibility": "XML 解析、全局 id 检查与序列化",
       "lines": 112,
       "functions": 19,
       "complexity": 49,
@@ -760,7 +886,7 @@
     {
       "path": "src/svg/SvgFileStore.ts",
       "category": "内核",
-      "responsibility": "SVG 读写",
+      "responsibility": "文件读入与原子保存",
       "lines": 32,
       "functions": 3,
       "complexity": 8,
@@ -769,7 +895,7 @@
     {
       "path": "vscode-extension/src/SvgFileDecorationProvider.ts",
       "category": "VSCode",
-      "responsibility": "VSCode 标记与符号适配",
+      "responsibility": "SVG 文件装饰与文件系统变更刷新",
       "lines": 26,
       "functions": 5,
       "complexity": 10,
@@ -778,7 +904,7 @@
     {
       "path": "vscode-extension/src/SvgOutlineParser.ts",
       "category": "VSCode",
-      "responsibility": "VSCode 标记与符号适配",
+      "responsibility": "XML 源码偏移与嵌套符号树",
       "lines": 38,
       "functions": 2,
       "complexity": 13,
@@ -787,7 +913,7 @@
     {
       "path": "vscode-extension/src/SvgSymbolProvider.ts",
       "category": "VSCode",
-      "responsibility": "VSCode 标记与符号适配",
+      "responsibility": "源位置树适配为 VSCode 文档符号",
       "lines": 18,
       "functions": 2,
       "complexity": 2,
@@ -796,7 +922,7 @@
     {
       "path": "vscode-extension/src/extension.ts",
       "category": "VSCode",
-      "responsibility": "VSCode 标记与符号适配",
+      "responsibility": "VSCode 扩展激活和订阅注册",
       "lines": 9,
       "functions": 1,
       "complexity": 1,

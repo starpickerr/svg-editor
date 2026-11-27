@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+component "main.ts" as Main
+component "cli\nCommandRouter (built-in table)\nTextRenderer" as CLI
+component "commands\nEditCommand / Editor" as Commands
+component "svg\nSvgCodec / SvgFileStore" as SVG
+component "model\nShape / Group / SvgDocument\nShapeFactory (built-in table)" as Model
+Main --> CLI
+CLI --> Commands
+CLI --> SVG
+CLI --> Model
+Commands --> Model
+SVG --> Model
+@enduml

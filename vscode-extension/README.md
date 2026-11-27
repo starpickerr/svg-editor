@@ -6,9 +6,11 @@
 code --new-window --disable-extensions --extensionDevelopmentPath "$PWD/vscode-extension" "$PWD/vscode-extension/examples"
 ```
 
+也可在仓库的 VSCode 编辑器中按 F5，选择 `SVG Outline and Badge`，构建任务会先自动编译。
+
 这是扩展开发宿主；不会将扩展安装到日常 Profile。打开 `example.svg` 的文本编辑器，展开 Explorer 下的原生「大纲」，点击 `rect#start` 应定位第 3 行。`example.svg` 右侧显示 `[]`，`plain.txt` 和目录 `folder.svg` 不显示。
 
-源码改名或添加元素后，大纲按未保存文本更新；XML 未闭合时暂时为空，修复后恢复。若其他 SVG 符号扩展抢占显示，使用上述 `--disable-extensions` 启动命令。
+源码改名或添加元素后，大纲按未保存文本更新；XML 未闭合时暂时为空，修复后恢复。示例工作区的 `.vscode/settings.json` 将 SVG 关联到文本编辑器，避免用户已有图片预览关联使原生大纲点击重新打开图片。该设置只属于示例工作区。若其他 SVG 符号扩展抢占显示，使用上述 `--disable-extensions` 启动命令。
 
 真实宿主测试：
 

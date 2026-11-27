@@ -1,6 +1,6 @@
 # SVG Editor
 
-基于 **TypeScript** 的命令行 SVG 编辑器。通过一组简洁的文本命令创建、组织和修改矢量图形，支持图形分组、撤销与重做，以及 SVG 文件的读取和保存。
+基于 **TypeScript** 的命令行 SVG 编辑器，现已完成 Phase 2 插件式重构与 VSCode 扩展实践。通过一组简洁的文本命令创建、组织和修改矢量图形，支持图形分组、撤销与重做，以及 SVG 文件的读取和保存。
 
 项目以 **Composite（组合模式）** 和 **Command（命令模式）** 为核心，关注图形对象建模、编辑操作的可撤销性，以及交互层与领域模型的分离。
 
@@ -21,7 +21,33 @@
 - **SVG 文件读写**：读取已有 SVG、保存标准 SVG 文件，并为导入文件中缺少 `id` 的元素自动生成标识。
 - **结构化查看**：通过 `tree` 查看图形层级，通过 `show` 检查元素属性，无需依赖图形界面。
 
-> 当前版本是 **CLI 编辑器**，不是可视化拖拽工具。它实现了项目范围内的六种 SVG 元素，不以完整覆盖 SVG 标准为目标。
+> 当前版本是 **CLI 编辑器**，不是可视化拖拽工具。它提供六种基础 SVG 元素与可选的 box 复合图形，不以完整覆盖 SVG 标准为目标。
+
+## Phase 2：插件与 VSCode 扩展
+
+四个扩展点为 ShapeProvider、Command、AttributeHandler 和 TreeDecorator。默认启用 box、stats、dir、`(box)` 类型标签与未保存内容的 `*` 标签。
+
+```bash
+npm run cli                                  # A：代码装配
+npm run cli -- --config plugins.config.json  # B：配置装配
+npm run cli -- --builtin-only                # 只保留 Phase 1 能力
+```
+
+```text
+init
+create box n1 120 100 160 60 "开始"
+set n1 fill #f5a623
+set n1 label "处理数据"
+stats
+dir
+tree
+```
+
+Box 可嵌套、整体移动/缩放，fill 与 label 修改内部部件，支持单次撤销；必要部件受到结构保护。`stats` 按深度优先顺序统计叶子与容器；`dir` 独立于文档，列出进程当前工作目录。删除配置中的某个可选包即可禁用它。
+
+[VSCode 扩展启动与示例](vscode-extension/README.md)：在 Explorer 为 SVG 添加 `[]`，并在原生 Outline 提供嵌套层级与源码定位。仓库编辑器按 F5 可启动开发宿主。
+
+[完整设计、ADR 与验收证据](doc/README.md) · [原始 Phase 2 作业](pj1-phase2/phase_cli_2.md) · [历史指标](docs/metrics/README.md)。Phase 1 基线为 `final`，Phase 2 交付为 `p2`。
 
 ## 快速开始
 
@@ -141,13 +167,17 @@ src/
 ├── cli/           # 命令解析、路由、输出与会话管理
 ├── commands/      # 编辑命令、执行器、撤销与重做
 ├── model/         # 图形对象、容器树与文档模型
-└── svg/           # SVG 解析、序列化和文件读写
+├── svg/           # SVG 解析、序列化和文件读写
+├── extensions/    # 四个扩展接口与注册表
+└── host/          # 插件加载、校验与装配
+plugins/           # 内置图形/命令与各个可选插件
+vscode-extension/  # SVG 文件标记与原生大纲扩展
 examples/          # 示例 SVG 与命令脚本
 test/              # 自动化测试
 doc/               # 架构设计与项目过程文档
 ```
 
-![项目模块依赖图](doc/architecture.svg)
+PlantUML 依赖图：[重构前](doc/architecture-before.puml) · [重构后](doc/architecture-after.puml)。
 
 ### 核心设计
 
@@ -155,7 +185,7 @@ doc/               # 架构设计与项目过程文档
 
 **Command（命令模式）**：每次编辑由独立命令对象描述，`Editor` 管理执行、撤销和重做。当前实现使用内存中的文档快照恢复编辑状态，使涉及多个元素的操作也能作为单个历史单元处理。
 
-**职责隔离**：`model` 不依赖命令行或文件系统；`commands` 依赖领域模型；`svg` 负责文件格式转换；`cli` 组合上述能力并提供用户交互入口。
+**职责隔离**：`model` 不依赖命令行或文件系统；`commands` 依赖领域模型；`svg` 负责文件格式转换；`cli` 通过接口调用注册的命令和标签，`host` 负责组合实现。
 
 完整的模块依赖规则、设计取舍、开发过程、自查与测试记录请阅读 [`doc/README.md`](doc/README.md)。
 
@@ -165,11 +195,11 @@ doc/               # 架构设计与项目过程文档
 # TypeScript 类型检查
 npm run check
 
-# 自动化测试
-npm test
-
-# 编译 TypeScript
+# 编译 TypeScript 与插件元数据
 npm run build
+
+# 自动化测试（含编译入口的回放）
+npm test
 
 # 运行编译后的程序
 node dist/src/main.js
@@ -181,7 +211,7 @@ node dist/src/main.js
 
 当前编辑器主要支持基础 SVG 元素及其结构化操作。读取外部 SVG 时，不支持的元素或无效内容可能导致读取失败；已有 SVG 的部分扩展属性能够被保留，但不保证任意复杂 SVG 特性的完整编辑语义。
 
-图形类型注册、复合图形（例如带标题的 `box`）以及可视化交互界面是可探索的后续方向，**尚未作为现有功能提供**。
+图形类型注册、box、命令插件与标签已提供。可视化拖拽、图形预览、额外图形类型与热加载未纳入本次必做范围。
 
 ---
 
