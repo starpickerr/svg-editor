@@ -1,0 +1,806 @@
+{
+  "base": "final",
+  "target": "p2",
+  "sourceFingerprint": {
+    "before": "4a9ade4297dffc9d6b65553dd9c87388e9fc802ff49651f198d9a266234cfbea",
+    "after": "8a805c5e52966b426896f5c30e812b4a656021572ee7e5ef5ada07a794ccbf75"
+  },
+  "summary": [
+    {
+      "category": "内核",
+      "before": {
+        "files": 29,
+        "lines": 925,
+        "complexity": 342
+      },
+      "after": {
+        "files": 37,
+        "lines": 1045,
+        "complexity": 366
+      },
+      "delta": {
+        "files": 8,
+        "lines": 120,
+        "complexity": 24
+      }
+    },
+    {
+      "category": "装配处",
+      "before": {
+        "files": 1,
+        "lines": 13,
+        "complexity": 4
+      },
+      "after": {
+        "files": 4,
+        "lines": 185,
+        "complexity": 89
+      },
+      "delta": {
+        "files": 3,
+        "lines": 172,
+        "complexity": 85
+      }
+    },
+    {
+      "category": "插件",
+      "before": {
+        "files": 0,
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "files": 5,
+        "lines": 132,
+        "complexity": 48
+      },
+      "delta": {
+        "files": 5,
+        "lines": 132,
+        "complexity": 48
+      }
+    },
+    {
+      "category": "VSCode",
+      "before": {
+        "files": 0,
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "files": 4,
+        "lines": 91,
+        "complexity": 26
+      },
+      "delta": {
+        "files": 4,
+        "lines": 91,
+        "complexity": 26
+      }
+    }
+  ],
+  "before": [
+    {
+      "path": "src/cli/Arguments.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 17,
+      "functions": 6,
+      "complexity": 9,
+      "blob": "b7f5f88932bf8172e962b345c7028ff370ca5533"
+    },
+    {
+      "path": "src/cli/CliSession.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 18,
+      "functions": 1,
+      "complexity": 4,
+      "blob": "2b619e97bc0e144e0d4b2b2f3049c875ae315e24"
+    },
+    {
+      "path": "src/cli/CommandRouter.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 119,
+      "functions": 37,
+      "complexity": 45,
+      "blob": "e2fbf3424a94870875f3483cf68bac4d61534eae"
+    },
+    {
+      "path": "src/cli/TextRenderer.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 28,
+      "functions": 6,
+      "complexity": 11,
+      "blob": "bdc9e497b2b334de5cae954e5a856d46c7f05436"
+    },
+    {
+      "path": "src/cli/Tokenizer.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 20,
+      "functions": 1,
+      "complexity": 14,
+      "blob": "dc3b756ff3d14b0db1f410767f92eaeccc457e9f"
+    },
+    {
+      "path": "src/commands/AddToCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "d7c22b4c9a6c98d4fdae283a81962955af47a679"
+    },
+    {
+      "path": "src/commands/CreateCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 11,
+      "functions": 2,
+      "complexity": 3,
+      "blob": "fe9a6533df2a0e8602ebc1e16b924fc83a3c0620"
+    },
+    {
+      "path": "src/commands/DeleteCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "b7e3f281e8b94d5462f467c03fe1e19bad019fab"
+    },
+    {
+      "path": "src/commands/EditCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 28,
+      "functions": 4,
+      "complexity": 6,
+      "blob": "064c880df2c6104dd74d6fa2c46f4ac46fd80da2"
+    },
+    {
+      "path": "src/commands/Editor.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 52,
+      "functions": 7,
+      "complexity": 11,
+      "blob": "ebdf5e5476353ffabe9d844dee6fc4be15286210"
+    },
+    {
+      "path": "src/commands/GroupCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "cab49346cdf9c9a7d401b3e7992b480faeb9d428"
+    },
+    {
+      "path": "src/commands/MoveCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "e1da8650fbc12679db427dd1b68dda0ba4c095a3"
+    },
+    {
+      "path": "src/commands/ReorderCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 3,
+      "blob": "54f69d44d53768203282eb1d68821e51a4bb049e"
+    },
+    {
+      "path": "src/commands/ScaleCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "e43fe2a4bc0a8b94276ec9c914c4f1dad54808cd"
+    },
+    {
+      "path": "src/commands/SetCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "cdc528a0058d4ba5953f4cb12ab2e2dee38f9f7c"
+    },
+    {
+      "path": "src/commands/UngroupCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "a78fe5140dd2df273210475ed43d908e81ace19b"
+    },
+    {
+      "path": "src/main.ts",
+      "category": "装配处",
+      "responsibility": "公共 API 或程序入口",
+      "lines": 13,
+      "functions": 2,
+      "complexity": 4,
+      "blob": "d1081b03404b08212563f7d05f8c5a8284e33aaf"
+    },
+    {
+      "path": "src/model/Circle.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "570ffcccfbf184a81db01eb6ff96669fc93e42be"
+    },
+    {
+      "path": "src/model/Ellipse.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "93a910cbff77c4af7d6f801a110b51edc4074e08"
+    },
+    {
+      "path": "src/model/GeometryShape.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 66,
+      "functions": 18,
+      "complexity": 31,
+      "blob": "5758474349b87ed74fac205bd72e082b4002b9e7"
+    },
+    {
+      "path": "src/model/Group.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 40,
+      "functions": 9,
+      "complexity": 18,
+      "blob": "b2c450e037e23a72f1ca774712c10f25d2a01034"
+    },
+    {
+      "path": "src/model/Line.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 10,
+      "functions": 3,
+      "complexity": 3,
+      "blob": "5c416aa40f9fc1e39b97328de7a0c9a3a8f174e5"
+    },
+    {
+      "path": "src/model/Rect.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 9,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "428c0b6ea47534fa89d0d7f719a5a1b2fe326d5d"
+    },
+    {
+      "path": "src/model/Shape.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 71,
+      "functions": 19,
+      "complexity": 31,
+      "blob": "0c824851c40f0758b7897bd96de5979ac798c444"
+    },
+    {
+      "path": "src/model/ShapeFactory.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 27,
+      "functions": 3,
+      "complexity": 5,
+      "blob": "eddeb70c599e7633bc9f49aa42c30855e32ac3be"
+    },
+    {
+      "path": "src/model/SvgDocument.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 120,
+      "functions": 29,
+      "complexity": 50,
+      "blob": "722694ef7db98c7e353cc5a3cc4b2f8a01fc6c09"
+    },
+    {
+      "path": "src/model/Text.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 30,
+      "functions": 9,
+      "complexity": 10,
+      "blob": "33a18fd8fdd05f882b8bb54278fc0bfe9b132675"
+    },
+    {
+      "path": "src/model/Values.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 28,
+      "functions": 5,
+      "complexity": 13,
+      "blob": "6e6dcc9aa9cedfd933928eccd3372bf82badf47b"
+    },
+    {
+      "path": "src/svg/SvgCodec.ts",
+      "category": "内核",
+      "responsibility": "SVG 读写",
+      "lines": 111,
+      "functions": 18,
+      "complexity": 48,
+      "blob": "ac4282d5e3664fab3285287449c8e9fae8713bd2"
+    },
+    {
+      "path": "src/svg/SvgFileStore.ts",
+      "category": "内核",
+      "responsibility": "SVG 读写",
+      "lines": 32,
+      "functions": 2,
+      "complexity": 7,
+      "blob": "8ce162900dd9b88c782708842654c3b3361dae2d"
+    }
+  ],
+  "after": [
+    {
+      "path": "plugins/builtin-commands/BuiltinCommand.ts",
+      "category": "插件",
+      "responsibility": "builtin-commands 插件",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "b6da11f3191af1ed2577387261c5207ab70395dc"
+    },
+    {
+      "path": "plugins/builtin-commands/BuiltinCommands.ts",
+      "category": "插件",
+      "responsibility": "builtin-commands 插件",
+      "lines": 89,
+      "functions": 35,
+      "complexity": 41,
+      "blob": "bfc3818d0ddcaf3838d16e52d589072fac3ee3b7"
+    },
+    {
+      "path": "plugins/builtin-commands/BuiltinCommandsPlugin.ts",
+      "category": "插件",
+      "responsibility": "builtin-commands 插件",
+      "lines": 7,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "206beabb07d1c05513f39c6eddd43c845230689e"
+    },
+    {
+      "path": "plugins/builtin-shapes/BuiltinShapeProvider.ts",
+      "category": "插件",
+      "responsibility": "builtin-shapes 插件",
+      "lines": 14,
+      "functions": 2,
+      "complexity": 3,
+      "blob": "ad9865b0be57f72d344fc4f979f4d3aca1927bff"
+    },
+    {
+      "path": "plugins/builtin-shapes/BuiltinShapesPlugin.ts",
+      "category": "插件",
+      "responsibility": "builtin-shapes 插件",
+      "lines": 15,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "b3f6b3ad0a47d225ed07c60bd95bfee0a99e1691"
+    },
+    {
+      "path": "src/api.ts",
+      "category": "内核",
+      "responsibility": "公共 API 或程序入口",
+      "lines": 26,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "adad5d195423e8524011caa94fcb42c8fa9f4f88"
+    },
+    {
+      "path": "src/cli/Arguments.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 17,
+      "functions": 6,
+      "complexity": 9,
+      "blob": "b7f5f88932bf8172e962b345c7028ff370ca5533"
+    },
+    {
+      "path": "src/cli/CliSession.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 18,
+      "functions": 2,
+      "complexity": 5,
+      "blob": "71ddc316c0d7297a85d5771340169e45237deb55"
+    },
+    {
+      "path": "src/cli/CommandRouter.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 19,
+      "functions": 4,
+      "complexity": 8,
+      "blob": "b608a22f2c6e68b263b8f35aba92fa97f5349cd7"
+    },
+    {
+      "path": "src/cli/TextRenderer.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 41,
+      "functions": 9,
+      "complexity": 17,
+      "blob": "436976da14a91af69283277ec13b5ce6885f4499"
+    },
+    {
+      "path": "src/cli/Tokenizer.ts",
+      "category": "内核",
+      "responsibility": "命令交互与文本呈现",
+      "lines": 20,
+      "functions": 1,
+      "complexity": 14,
+      "blob": "dc3b756ff3d14b0db1f410767f92eaeccc457e9f"
+    },
+    {
+      "path": "src/commands/AddToCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "d7c22b4c9a6c98d4fdae283a81962955af47a679"
+    },
+    {
+      "path": "src/commands/CreateCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 11,
+      "functions": 2,
+      "complexity": 3,
+      "blob": "fe9a6533df2a0e8602ebc1e16b924fc83a3c0620"
+    },
+    {
+      "path": "src/commands/DeleteCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "b7e3f281e8b94d5462f467c03fe1e19bad019fab"
+    },
+    {
+      "path": "src/commands/EditCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 29,
+      "functions": 4,
+      "complexity": 6,
+      "blob": "aa991e4da033a206eda8659d4ad7e678661f2b0a"
+    },
+    {
+      "path": "src/commands/Editor.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 60,
+      "functions": 9,
+      "complexity": 14,
+      "blob": "0b77181a08691a621a12555f4c704ad4ad3d44bc"
+    },
+    {
+      "path": "src/commands/GroupCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "cab49346cdf9c9a7d401b3e7992b480faeb9d428"
+    },
+    {
+      "path": "src/commands/MoveCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "e1da8650fbc12679db427dd1b68dda0ba4c095a3"
+    },
+    {
+      "path": "src/commands/ReorderCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 3,
+      "blob": "54f69d44d53768203282eb1d68821e51a4bb049e"
+    },
+    {
+      "path": "src/commands/ScaleCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 10,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "e43fe2a4bc0a8b94276ec9c914c4f1dad54808cd"
+    },
+    {
+      "path": "src/commands/SetCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 15,
+      "functions": 3,
+      "complexity": 5,
+      "blob": "62e8acbce6c25755e4335a5e3a9664f4fe89fbd9"
+    },
+    {
+      "path": "src/commands/UngroupCommand.ts",
+      "category": "内核",
+      "responsibility": "编辑事务与历史",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "a78fe5140dd2df273210475ed43d908e81ace19b"
+    },
+    {
+      "path": "src/extensions/AttributeHandler.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 8,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "893e497e5f773276d841652baebd1c467b06c323"
+    },
+    {
+      "path": "src/extensions/Command.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 9,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "ddf89b5d5611a075859066d4b4b7f4d9dbec80a1"
+    },
+    {
+      "path": "src/extensions/CommandContext.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 35,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "f0688430d5f268ca757960a87f2f43788d03c48b"
+    },
+    {
+      "path": "src/extensions/ExtensionRegistry.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 59,
+      "functions": 15,
+      "complexity": 30,
+      "blob": "d62584fe29faf9dec2673a61aea10046a5cb7392"
+    },
+    {
+      "path": "src/extensions/Plugin.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 19,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "d92ba50841df1e6f9e14f00906fda33d2867f62f"
+    },
+    {
+      "path": "src/extensions/ShapeProvider.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 8,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "9e4fb254b01c46e16123277b973b179c5f0c0c1e"
+    },
+    {
+      "path": "src/extensions/TreeDecorator.ts",
+      "category": "内核",
+      "responsibility": "公开扩展契约与注册",
+      "lines": 13,
+      "functions": 0,
+      "complexity": 0,
+      "blob": "74fd68da75fe298670cf7b30e8f650c1ccbb3c70"
+    },
+    {
+      "path": "src/host/Assembly.ts",
+      "category": "装配处",
+      "responsibility": "插件装配与加载",
+      "lines": 52,
+      "functions": 10,
+      "complexity": 15,
+      "blob": "b120d02f061a8b542c7bf25691676471d49eb7ce"
+    },
+    {
+      "path": "src/host/PluginHost.ts",
+      "category": "装配处",
+      "responsibility": "插件装配与加载",
+      "lines": 50,
+      "functions": 8,
+      "complexity": 30,
+      "blob": "3cd8d34a17f9544e6f75e46b91313b758f03603d"
+    },
+    {
+      "path": "src/host/PluginLoader.ts",
+      "category": "装配处",
+      "responsibility": "插件装配与加载",
+      "lines": 68,
+      "functions": 7,
+      "complexity": 39,
+      "blob": "b1f0808ae8f7293b4130b881afd8e4816be2c5e0"
+    },
+    {
+      "path": "src/main.ts",
+      "category": "装配处",
+      "responsibility": "公共 API 或程序入口",
+      "lines": 15,
+      "functions": 2,
+      "complexity": 5,
+      "blob": "5d775066f61cdff11a6a9161c0d225876b5e0951"
+    },
+    {
+      "path": "src/model/Circle.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "570ffcccfbf184a81db01eb6ff96669fc93e42be"
+    },
+    {
+      "path": "src/model/Ellipse.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 7,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "93a910cbff77c4af7d6f801a110b51edc4074e08"
+    },
+    {
+      "path": "src/model/GeometryShape.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 66,
+      "functions": 18,
+      "complexity": 31,
+      "blob": "5758474349b87ed74fac205bd72e082b4002b9e7"
+    },
+    {
+      "path": "src/model/Group.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 41,
+      "functions": 10,
+      "complexity": 19,
+      "blob": "30ea5c20a0ff13e676fb2a08ff4632915d41650a"
+    },
+    {
+      "path": "src/model/Line.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 10,
+      "functions": 3,
+      "complexity": 3,
+      "blob": "5c416aa40f9fc1e39b97328de7a0c9a3a8f174e5"
+    },
+    {
+      "path": "src/model/Rect.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 9,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "428c0b6ea47534fa89d0d7f719a5a1b2fe326d5d"
+    },
+    {
+      "path": "src/model/Shape.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 75,
+      "functions": 22,
+      "complexity": 35,
+      "blob": "f25f6403e082fc0e5b1331d8133fe7034fccaac1"
+    },
+    {
+      "path": "src/model/ShapeFactory.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 27,
+      "functions": 7,
+      "complexity": 13,
+      "blob": "ee9fa06460405bbb40fcd45d71fcdb13f2f02541"
+    },
+    {
+      "path": "src/model/SvgDocument.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 130,
+      "functions": 30,
+      "complexity": 53,
+      "blob": "4e994d07c3c44787da5d6f48a139a24ed4add0ff"
+    },
+    {
+      "path": "src/model/Text.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 30,
+      "functions": 9,
+      "complexity": 10,
+      "blob": "33a18fd8fdd05f882b8bb54278fc0bfe9b132675"
+    },
+    {
+      "path": "src/model/Values.ts",
+      "category": "内核",
+      "responsibility": "图形与文档领域行为",
+      "lines": 28,
+      "functions": 5,
+      "complexity": 13,
+      "blob": "6e6dcc9aa9cedfd933928eccd3372bf82badf47b"
+    },
+    {
+      "path": "src/svg/SvgCodec.ts",
+      "category": "内核",
+      "responsibility": "SVG 读写",
+      "lines": 112,
+      "functions": 19,
+      "complexity": 49,
+      "blob": "895f88b65beebfb2d6167bcdff6e31ddef532b1e"
+    },
+    {
+      "path": "src/svg/SvgFileStore.ts",
+      "category": "内核",
+      "responsibility": "SVG 读写",
+      "lines": 32,
+      "functions": 3,
+      "complexity": 8,
+      "blob": "9f49074213cfb4d66f8d019bfa233ed6bf74d9c8"
+    },
+    {
+      "path": "vscode-extension/src/SvgFileDecorationProvider.ts",
+      "category": "VSCode",
+      "responsibility": "VSCode 标记与符号适配",
+      "lines": 26,
+      "functions": 5,
+      "complexity": 10,
+      "blob": "14c87bbb3aa7674e8990d63906b1781e59dde0fe"
+    },
+    {
+      "path": "vscode-extension/src/SvgOutlineParser.ts",
+      "category": "VSCode",
+      "responsibility": "VSCode 标记与符号适配",
+      "lines": 38,
+      "functions": 2,
+      "complexity": 13,
+      "blob": "a0222cc811e2650df3276db8850121a5eaa4ed4d"
+    },
+    {
+      "path": "vscode-extension/src/SvgSymbolProvider.ts",
+      "category": "VSCode",
+      "responsibility": "VSCode 标记与符号适配",
+      "lines": 18,
+      "functions": 2,
+      "complexity": 2,
+      "blob": "66c56507c8c368ab79648eea35b966a117d4dd9e"
+    },
+    {
+      "path": "vscode-extension/src/extension.ts",
+      "category": "VSCode",
+      "responsibility": "VSCode 标记与符号适配",
+      "lines": 9,
+      "functions": 1,
+      "complexity": 1,
+      "blob": "9483358933b5fd91273217fca99b914e231efdd5"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{ "name": "@svgframe/plugin-dir", "type": "module", "main": "./DirPlugin.ts", "contributes": { "commands": ["dir"] } }

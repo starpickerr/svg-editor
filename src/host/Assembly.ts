@@ -8,6 +8,8 @@ import { SvgFileStore } from '../svg/SvgFileStore.js';
 import { TextRenderer } from '../cli/TextRenderer.js';
 import { CommandRouter } from '../cli/CommandRouter.js';
 import { CliSession } from '../cli/CliSession.js';
+import stats from '../../plugins/stats/StatsPlugin.js';
+import dir from '../../plugins/dir/DirPlugin.js';
 import builtinShapes from '../../plugins/builtin-shapes/BuiltinShapesPlugin.js';
 import builtinCommands from '../../plugins/builtin-commands/BuiltinCommandsPlugin.js';
 import type { Plugin, PluginManifest } from '../extensions/Plugin.js';
@@ -48,5 +50,8 @@ export class Assembly {
     return assembly;
   }
 
-  private optional(): void {}
+  private optional(): void {
+    this.add(stats, new URL('../../plugins/stats/package.json', import.meta.url));
+    this.add(dir, new URL('../../plugins/dir/package.json', import.meta.url));
+  }
 }
