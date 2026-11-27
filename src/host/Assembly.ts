@@ -8,6 +8,7 @@ import { SvgFileStore } from '../svg/SvgFileStore.js';
 import { TextRenderer } from '../cli/TextRenderer.js';
 import { CommandRouter } from '../cli/CommandRouter.js';
 import { CliSession } from '../cli/CliSession.js';
+import box from '../../plugins/shape-box/BoxPlugin.js';
 import stats from '../../plugins/stats/StatsPlugin.js';
 import dir from '../../plugins/dir/DirPlugin.js';
 import builtinShapes from '../../plugins/builtin-shapes/BuiltinShapesPlugin.js';
@@ -53,5 +54,6 @@ export class Assembly {
   private optional(): void {
     this.add(stats, new URL('../../plugins/stats/package.json', import.meta.url));
     this.add(dir, new URL('../../plugins/dir/package.json', import.meta.url));
+    this.add(box, new URL('../../plugins/shape-box/package.json', import.meta.url));
   }
 }
