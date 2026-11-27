@@ -64,3 +64,44 @@ test('both loading paths reject duplicate staged entries and roll back every cat
     assert.deepEqual(host.registry.decorators, []);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
+
+test('stats and dir can each be enabled alone; disabled commands disappear from help and dispatch', async () => {
+  const { Assembly } = await import('../src/host/Assembly.js');
+  const { resolve } = await import('node:path');
+  const directory = mkdtempSync(join(tmpdir(), 'svg-toggle-'));
+  try {
+    const config = join(directory, 'plugins.config.json');
+    for (const enabled of ['stats', 'dir']) {
+      writeFileSync(config, JSON.stringify({ plugins: ['stats', 'dir'].map(name => ({
+        module: resolve('plugins', name), enabled: name === enabled,
+      })) }));
+      const assembly = await Assembly.start(['--config', config]); assert.deepEqual(assembly.errors, []);
+      const cli = assembly.session();
+      if (enabled === 'dir') assert.match(cli.execute('dir').join('\n'), /\[DIR\]  plugins/);
+      cli.execute('init');
+      const help = cli.execute('help')[0]!;
+      assert.match(help, new RegExp(`^${enabled}$`, 'm'));
+      const disabled = enabled === 'stats' ? 'dir' : 'stats';
+      assert.doesNotMatch(help, new RegExp(`^${disabled}$`, 'm'));
+      assert.deepEqual(cli.execute(disabled), [`error: unknown command: ${disabled}`]);
+      if (enabled === 'stats') { cli.execute('init'); assert.deepEqual(cli.execute('stats'), ['(total 0, containers 0)']); }
+      else assert.match(cli.execute('dir').join('\n'), /\[DIR\]  plugins/);
+    }
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('builtin-only and config startup never evaluate statically assembled optional packages', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const directory = mkdtempSync(join(tmpdir(), 'svg-no-optional-'));
+  try {
+    const path = join(directory, 'empty.json'); writeFileSync(path, '{"plugins":[]}');
+    for (const args of [['--builtin-only'], ['--config', path]]) {
+      const result = spawnSync(process.execPath, ['--import', 'tsx', 'src/main.ts', ...args], {
+        input: 'init\n', encoding: 'utf8', env: { ...process.env, NODE_DEBUG: 'esm' },
+      });
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(result.stdout, /canvas 800x600 created/);
+      assert.doesNotMatch(result.stderr, /plugins\/(stats|dir|shape-box|tree-star)\//);
+    }
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});

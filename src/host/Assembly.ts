@@ -8,10 +8,6 @@ import { SvgFileStore } from '../svg/SvgFileStore.js';
 import { TextRenderer } from '../cli/TextRenderer.js';
 import { CommandRouter } from '../cli/CommandRouter.js';
 import { CliSession } from '../cli/CliSession.js';
-import star from '../../plugins/tree-star/TreeStarPlugin.js';
-import box from '../../plugins/shape-box/BoxPlugin.js';
-import stats from '../../plugins/stats/StatsPlugin.js';
-import dir from '../../plugins/dir/DirPlugin.js';
 import builtinShapes from '../../plugins/builtin-shapes/BuiltinShapesPlugin.js';
 import builtinCommands from '../../plugins/builtin-commands/BuiltinCommandsPlugin.js';
 import type { Plugin, PluginManifest } from '../extensions/Plugin.js';
@@ -48,14 +44,8 @@ export class Assembly {
     if (args.length === 1 && args[0] === '--builtin-only') return assembly;
     if (args.length === 2 && args[0] === '--config') { await assembly.configure(args[1]!); return assembly; }
     if (args.length) { assembly.errors.push('error: usage: cli [--builtin-only | --config <file>]'); return assembly; }
-    assembly.optional();
+    const { CodePlugins } = await import('./CodePlugins.js');
+    CodePlugins.activate(assembly);
     return assembly;
-  }
-
-  private optional(): void {
-    this.add(stats, new URL('../../plugins/stats/package.json', import.meta.url));
-    this.add(dir, new URL('../../plugins/dir/package.json', import.meta.url));
-    this.add(box, new URL('../../plugins/shape-box/package.json', import.meta.url));
-    this.add(star, new URL('../../plugins/tree-star/package.json', import.meta.url));
   }
 }
