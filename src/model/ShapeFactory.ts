@@ -1,27 +1,27 @@
 import { Shape } from './Shape.js';
-import { Rect } from './Rect.js';
-import { Circle } from './Circle.js';
-import { Ellipse } from './Ellipse.js';
-import { Line } from './Line.js';
-import { Text } from './Text.js';
-import { Group } from './Group.js';
+import type { ShapeProvider } from '../extensions/ShapeProvider.js';
 
 export class ShapeFactory {
-  // Task-permitted name dispatch; plugin registration is a later refactoring point.
-  private readonly constructors: ReadonlyMap<string, new (id: string) => Shape> = new Map<string, new (id: string) => Shape>([
-    ['rect', Rect], ['circle', Circle], ['ellipse', Ellipse], ['line', Line], ['text', Text], ['g', Group],
-  ]);
+  constructor(private readonly providers: readonly ShapeProvider[]) {}
 
   create(type: string, id: string, args?: readonly string[]): Shape {
-    const Constructor = this.constructors.get(type);
-    if (!Constructor) throw new Error(`unknown shape type: ${type} (is the plugin loaded?)`);
-    const shape = new Constructor(id);
-    if (args !== undefined) shape.initialize(args);
+    const provider = this.providers.find(entry => entry.name === type);
+    if (!provider) throw new Error(`unknown shape type: ${type} (is the plugin loaded?)`);
+    const shape = provider.create(id, args);
+    if (!(shape instanceof Shape) || shape.id !== id) throw new Error(`invalid shape provider result: ${type}`);
+    shape.validate();
     return shape;
   }
 
-  syntaxes(): string[] {
-    return [...this.constructors].map(([name, Constructor]) =>
-      `create ${name} <id> ${new Constructor('example').parameterSyntax} [in <containerId>]`.replace(/ +/g, ' '));
+  restore(shape: Shape): Shape {
+    const kind = shape.attributes()['data-kind'];
+    const provider = this.providers.find(entry => entry.name === kind);
+    if (!provider?.restore) return shape;
+    const restored = provider.restore(shape);
+    if (!(restored instanceof Shape) || restored.id !== shape.id) throw new Error(`invalid shape provider result: ${provider.name}`);
+    restored.validate();
+    return restored;
   }
+
+  syntaxes(): string[] { return this.providers.map(provider => provider.syntax); }
 }

@@ -56,6 +56,10 @@ export abstract class Shape {
     return `${this.label}${attributes.length ? '  ' : ''}${attributes.map(([k, v]) => `${k}=${v}`).join(' ')}`;
   }
 
+  get isContainer(): boolean { return false; }
+  assertUngroupable(): void {}
+  validate(): void { for (const child of this.children) child.validate(); }
+
   asContainer(): Group { throw new Error(`not a container: ${this.id}`); }
 
   contains(shape: Shape): boolean {

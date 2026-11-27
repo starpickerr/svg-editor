@@ -5,7 +5,7 @@ import { SvgCodec } from './SvgCodec.js';
 import type { SvgReadResult } from './SvgCodec.js';
 
 export class SvgFileStore {
-  private readonly codec = new SvgCodec();
+  constructor(private readonly codec: SvgCodec) {}
 
   read(path: string): SvgReadResult {
     try { return this.codec.parse(readFileSync(path, 'utf8')); }

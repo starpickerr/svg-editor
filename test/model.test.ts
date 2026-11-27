@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ShapeFactory } from '../src/model/ShapeFactory.js';
+import { Assembly } from '../src/host/Assembly.js';
 import { SvgDocument } from '../src/model/SvgDocument.js';
 
 test('six polymorphic shapes preserve geometry, optional styling and text', () => {
-  const factory = new ShapeFactory();
+  const factory = new Assembly().factory();
   const document = new SvgDocument();
   const group = factory.create('g', 'scene', []).asContainer();
   document.add(group);
@@ -30,7 +30,7 @@ test('six polymorphic shapes preserve geometry, optional styling and text', () =
 });
 
 test('document identity and numeric constraints reject invalid state', () => {
-  const factory = new ShapeFactory(); const document = new SvgDocument();
+  const factory = new Assembly().factory(); const document = new SvgDocument();
   document.add(factory.create('g', 'A', []));
   document.add(factory.create('g', 'a', []));
   assert.throws(() => document.add(factory.create('rect', 'A', ['0','0','1','1'])), /id already exists: A/);

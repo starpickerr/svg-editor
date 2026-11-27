@@ -3,6 +3,8 @@ import { EditCommand } from './EditCommand.js';
 
 export class Editor {
   private current?: SvgDocument;
+  private saved?: SvgDocument;
+  get savedDocument(): SvgDocument | undefined { return this.saved; }
   private undoStack: EditCommand[] = [];
   private redoStack: EditCommand[] = [];
   private blocked = false;
@@ -12,7 +14,13 @@ export class Editor {
     return this.current;
   }
 
-  load(document: SvgDocument): void { this.current = document.clone(); this.barrier(); }
+  load(document: SvgDocument, saved = true): void {
+    document.validate();
+    this.current = document.clone(); this.barrier();
+    if (saved) this.markSaved();
+  }
+
+  markSaved(): void { this.saved = this.document.clone(); }
 
   barrier(): void {
     this.undoStack = []; this.redoStack = []; this.blocked = true;

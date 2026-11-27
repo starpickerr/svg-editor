@@ -3,7 +3,7 @@ import { Tokenizer } from './Tokenizer.js';
 
 export class CliSession {
   private readonly tokenizer = new Tokenizer();
-  private readonly router = new CommandRouter();
+  constructor(private readonly router: CommandRouter) {}
 
   execute(line: string): string[] {
     try {

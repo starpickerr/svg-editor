@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Editor } from '../src/commands/Editor.js';
 import { SvgDocument } from '../src/model/SvgDocument.js';
-import { ShapeFactory } from '../src/model/ShapeFactory.js';
+import { Assembly } from '../src/host/Assembly.js';
 import { CreateCommand } from '../src/commands/CreateCommand.js';
 import { GroupCommand } from '../src/commands/GroupCommand.js';
 import { DeleteCommand } from '../src/commands/DeleteCommand.js';
@@ -10,7 +10,7 @@ import { MoveCommand } from '../src/commands/MoveCommand.js';
 import { ScaleCommand } from '../src/commands/ScaleCommand.js';
 
 test('complex edits undo as one unit and restore parents, order and descendants', () => {
-  const editor = new Editor(); const factory = new ShapeFactory(); editor.load(new SvgDocument());
+  const editor = new Editor(); const factory = new Assembly().factory(); editor.load(new SvgDocument());
   for (const id of ['a','b','c']) editor.execute(new CreateCommand(factory.create('rect', id, ['1','2','3','4'])));
   editor.execute(new GroupCommand('pair', ['c','a']));
   editor.undo();
@@ -24,7 +24,7 @@ test('complex edits undo as one unit and restore parents, order and descendants'
 });
 
 test('failed edits preserve the document, redo history and io barrier', () => {
-  const editor = new Editor(); const factory = new ShapeFactory(); editor.load(new SvgDocument());
+  const editor = new Editor(); const factory = new Assembly().factory(); editor.load(new SvgDocument());
   assert.throws(() => editor.execute(new DeleteCommand('missing')), /no such shape/);
   assert.throws(() => editor.undo(), /undo not allowed after io command/);
   editor.execute(new CreateCommand(factory.create('rect', 'a', ['1','2','3','4'])));
@@ -38,7 +38,7 @@ test('failed edits preserve the document, redo history and io barrier', () => {
 });
 
 test('a late arithmetic failure in a composite never publishes partial changes', () => {
-  const editor = new Editor(); const factory = new ShapeFactory(); const doc = new SvgDocument();
+  const editor = new Editor(); const factory = new Assembly().factory(); const doc = new SvgDocument();
   const group = factory.create('g','g',[]).asContainer(); doc.add(group);
   doc.add(factory.create('circle','small',['1','1','1']),group);
   doc.add(factory.create('circle','large',['1e308','1','1']),group);

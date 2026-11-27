@@ -4,10 +4,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { CliSession } from '../src/cli/CliSession.js';
+import { Assembly } from '../src/host/Assembly.js';
 
 test('CLI parses quotes, colors, comments and all shape parameters without losing text', () => {
-  const cli = new CliSession();
+  const cli = new Assembly().session();
   assert.deepEqual(cli.execute('tree'), ["error: no document. use 'init' or 'read' first"]);
   assert.deepEqual(cli.execute('  # comment'), []);
   assert.deepEqual(cli.execute('init'), ['canvas 800x600 created']);
@@ -25,7 +25,7 @@ test('CLI parses quotes, colors, comments and all shape parameters without losin
 });
 
 test('CLI covers editing, history, container errors and failed-command atomicity', () => {
-  const cli = new CliSession(); cli.execute('init'); cli.execute('create g scene');
+  const cli = new Assembly().session(); cli.execute('init'); cli.execute('create g scene');
   cli.execute('create rect a 1 2 3 4 in scene'); cli.execute('create circle b 5 6 7 in scene');
   const before = cli.execute('tree');
   assert.deepEqual(cli.execute('group bad a scene'), ['error: cannot group a container into its own descendant: scene']);
@@ -56,7 +56,7 @@ test('read/save/canvas preserve state on failure and establish barriers only on 
   try {
     const path = join(directory, 'input with space.svg');
     writeFileSync(path, '<svg width="200" height="100"><rect width="4" height="5"/></svg>');
-    const cli = new CliSession();
+    const cli = new Assembly().session();
     assert.deepEqual(cli.execute(`read "${path}"`), [
       'warning: assigned id rect1 to unnamed <rect>', `read ${path} (1 elements)`,
     ]);

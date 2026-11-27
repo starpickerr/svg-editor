@@ -1,0 +1,1 @@
+{ "name": "@svgframe/builtin-shapes", "type": "module", "main": "./BuiltinShapesPlugin.ts", "contributes": { "shapes": ["rect", "circle", "ellipse", "line", "text", "g"] } }
