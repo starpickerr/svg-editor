@@ -1,0 +1,19 @@
+# Directory top-level entries stay fixed; generated SVG stays inside docs.
+dir
+stats
+init
+stats
+create g scene
+create text t 1 2 "hello" in scene
+create rect r 0 0 3 4 in scene
+create circle c 1 2 3
+stats
+undo
+dir
+redo
+stats
+read docs/input.svg
+dir
+save docs/output.svg
+dir
+undo

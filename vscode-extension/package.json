@@ -1,0 +1,16 @@
+{
+  "name": "svg-outline-badge",
+  "displayName": "SVG Outline and Badge",
+  "description": "SVG file badges and native Outline symbols for Lab1 Phase 2",
+  "version": "0.1.0",
+  "publisher": "svgframe-lab",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/src/extension.js",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@xmldom/xmldom": "^0.9.12" },
+  "devDependencies": { "@types/vscode": "^1.95.0", "@types/node": "^22.20.5", "typescript": "^7.0.2" }
+}

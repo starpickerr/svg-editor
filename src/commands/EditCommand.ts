@@ -10,6 +10,7 @@ export abstract class EditCommand {
   execute(document: SvgDocument): SvgDocument {
     const draft = document.clone();
     const feedback = this.apply(draft);
+    draft.validate();
     this.before = document.clone();
     this.after = draft.clone();
     this.feedback = feedback;

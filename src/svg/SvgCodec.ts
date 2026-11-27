@@ -8,7 +8,7 @@ import { Values } from '../model/Values.js';
 export interface SvgReadResult { readonly document: SvgDocument; readonly warnings: readonly string[]; }
 
 export class SvgCodec {
-  private readonly factory = new ShapeFactory();
+  constructor(private readonly factory: ShapeFactory) {}
 
   parse(xml: string): SvgReadResult {
     const source = new DOMParser({ onError: (_level, message) => { throw new Error(message); } })
@@ -34,6 +34,7 @@ export class SvgCodec {
     const counters = new Map<string, number>();
     if (this.directText(root).trim()) throw new Error('unexpected text in <svg>');
     for (const child of this.elements(root)) document.add(this.readShape(child, reserved, counters, warnings));
+    document.validate();
     return { document, warnings };
   }
 
@@ -65,7 +66,7 @@ export class SvgCodec {
     for (const child of this.elements(element)) {
       shape.asContainer().insert(this.readShape(child, reserved, counters, warnings));
     }
-    return shape;
+    return this.factory.restore(shape);
   }
 
   private writeShape(dom: Document, shape: Shape, indent: string): Element {

@@ -1,0 +1,36 @@
+svg-editor 0.1 — type 'init' or 'read <file.svg>' to start; 'help' for commands
+svg> svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  package.json
+svg> error: no document. use 'init' or 'read' first
+svg> canvas 800x600 created
+svg> (total 0, containers 0)
+svg> g#scene created
+svg> text#t created in g#scene
+svg> rect#r created in g#scene
+svg> circle#c created
+svg> text: 1  rect: 1  circle: 1  (total 3, containers 1)
+svg> undone: circle#c created
+svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  package.json
+svg> redone: circle#c created
+svg> text: 1  rect: 1  circle: 1  (total 3, containers 1)
+svg> read docs/input.svg (1 elements)
+svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  package.json
+svg> saved to docs/output.svg (1 elements)
+svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  package.json
+svg> error: undo not allowed after io command
+svg> 

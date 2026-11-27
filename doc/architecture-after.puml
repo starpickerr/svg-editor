@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+package "Host / composition root" {
+  component "main.ts / Assembly" as Assembly
+  component "CodePlugins (A only)" as Code
+  component "PluginLoader / PluginHost" as Loader
+}
+package "Kernel" {
+  interface "ShapeProvider\nCommand\nTreeDecorator\nAttributeHandler" as Ports
+  component "ExtensionRegistry" as Registry
+  component "CommandRouter / TextRenderer" as CLI
+  component "Editor / EditCommand\nSVG codec / store\nShapeFactory / domain model" as Core
+  component "api.ts (public domain API)" as API
+}
+package "Plugins" {
+  component "builtin-shapes / builtin-commands" as Builtin
+  component "stats / dir" as Commands
+  component "shape-box / tree-star" as Optional
+}
+Assembly --> Loader
+Assembly --> CLI
+Assembly --> Core
+Assembly --> Builtin
+Assembly --> Code : dynamic import for A
+Code --> Commands
+Code --> Optional
+Loader --> Registry : stage / validate / publish
+Loader --> Ports
+Builtin ..|> Ports
+Commands ..|> Ports
+Optional ..|> Ports
+Builtin --> API
+Commands --> API
+Optional --> API
+API --> Core
+CLI --> Ports
+CLI --> Core
+Registry --> Ports
+Core --> Ports
+note bottom of Loader
+Config assembly resolves module strings;
+no imports or name maps for concrete plugins.
+end note
+@enduml

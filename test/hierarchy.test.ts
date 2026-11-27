@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SvgDocument } from '../src/model/SvgDocument.js';
-import { ShapeFactory } from '../src/model/ShapeFactory.js';
+import { Assembly } from '../src/host/Assembly.js';
 
 test('group preserves tree order, ungroup restores its slot and z-order stays local', () => {
-  const doc = new SvgDocument(); const factory = new ShapeFactory();
+  const doc = new SvgDocument(); const factory = new Assembly().factory();
   const scene = factory.create('g', 'scene', []).asContainer(); doc.add(scene);
   for (const id of ['a', 'b', 'c', 'd']) doc.add(factory.create('rect', id, ['0','0','10','10']), scene);
   const group = doc.group('pair', ['c', 'a']);
@@ -19,7 +19,7 @@ test('group preserves tree order, ungroup restores its slot and z-order stays lo
 });
 
 test('cross-parent grouping uses nearest common ancestor and original preorder', () => {
-  const doc = new SvgDocument(); const factory = new ShapeFactory();
+  const doc = new SvgDocument(); const factory = new Assembly().factory();
   for (const id of ['scene', 'left', 'right']) {
     doc.add(factory.create('g', id, []), id === 'scene' ? doc.root : doc.container('scene'));
   }
@@ -34,7 +34,7 @@ test('cross-parent grouping uses nearest common ancestor and original preorder',
 });
 
 test('tree operations reject cycles, missing nodes and top-level ungroup before mutation', () => {
-  const doc = new SvgDocument(); const factory = new ShapeFactory();
+  const doc = new SvgDocument(); const factory = new Assembly().factory();
   doc.add(factory.create('g', 'scene', []));
   doc.add(factory.create('g', 'nested', []), doc.container('scene'));
   const before = doc.shapes.map(shape => [shape.id, shape.children.map(child => child.id)]);

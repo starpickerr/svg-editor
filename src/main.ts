@@ -1,7 +1,9 @@
 import { createInterface } from 'node:readline';
-import { CliSession } from './cli/CliSession.js';
+import { Assembly } from './host/Assembly.js';
 
-const session = new CliSession();
+const assembly = await Assembly.start(process.argv.slice(2));
+for (const error of assembly.errors) console.log(error);
+const session = assembly.session();
 const repl = createInterface({ input: process.stdin, output: process.stdout,
   terminal: Boolean(process.stdin.isTTY), prompt: 'svg> ' });
 console.log('svg-editor 0.1 — type \'init\' or \'read <file.svg>\' to start; \'help\' for commands');

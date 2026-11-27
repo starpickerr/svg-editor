@@ -87,6 +87,7 @@ export class SvgDocument {
 
   ungroup(id: string): void {
     const group = this.find(id).asContainer();
+    group.assertUngroupable();
     const parent = this.parentOf(group);
     if (parent === this.root) throw new Error(`cannot ungroup top-level container: ${id}`);
     let index = parent.remove(group);
@@ -110,6 +111,15 @@ export class SvgDocument {
     const parent = this.parentOf(shape);
     parent.remove(shape);
     parent.insert(shape, front ? parent.children.length : 0);
+  }
+
+  validate(): void {
+    const ids = new Set<string>();
+    for (const shape of this.shapes) {
+      if (ids.has(shape.id)) throw new Error(`id already exists: ${shape.id}`);
+      ids.add(shape.id);
+    }
+    this.root.validate();
   }
 
   clone(): SvgDocument {

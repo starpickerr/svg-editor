@@ -3,6 +3,7 @@ import { Values } from './Values.js';
 
 export class Group extends Shape {
   readonly tag = 'g';
+  override get isContainer(): boolean { return true; }
   private readonly nodes: Shape[] = [];
   override get children(): readonly Shape[] { return [...this.nodes]; }
   override get parameterSyntax(): string { return ''; }

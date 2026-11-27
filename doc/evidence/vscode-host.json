@@ -1,0 +1,15 @@
+{
+  "host": "1.148.0",
+  "extension": "svgframe-lab.svg-outline-badge",
+  "checks": [
+    "SVG badge []",
+    "plain file and .svg directory undecorated",
+    "missing file safe",
+    "native symbol command hierarchy and unnamed text",
+    "line 3 selection",
+    "unsaved edit updates symbols",
+    "incomplete XML returns []",
+    "restored original bytes"
+  ],
+  "passed": true
+}
