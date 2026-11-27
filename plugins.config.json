@@ -1,1 +1,16 @@
-{ "plugins": [{ "module": "./plugins/stats" }, { "module": "./plugins/dir" }] }
+{
+  "plugins": [
+    {
+      "module": "./plugins/stats"
+    },
+    {
+      "module": "./plugins/dir"
+    },
+    {
+      "module": "./plugins/shape-box"
+    },
+    {
+      "module": "./plugins/tree-star"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { SvgFileStore } from '../svg/SvgFileStore.js';
 import { TextRenderer } from '../cli/TextRenderer.js';
 import { CommandRouter } from '../cli/CommandRouter.js';
 import { CliSession } from '../cli/CliSession.js';
+import star from '../../plugins/tree-star/TreeStarPlugin.js';
 import box from '../../plugins/shape-box/BoxPlugin.js';
 import stats from '../../plugins/stats/StatsPlugin.js';
 import dir from '../../plugins/dir/DirPlugin.js';
@@ -55,5 +56,6 @@ export class Assembly {
     this.add(stats, new URL('../../plugins/stats/package.json', import.meta.url));
     this.add(dir, new URL('../../plugins/dir/package.json', import.meta.url));
     this.add(box, new URL('../../plugins/shape-box/package.json', import.meta.url));
+    this.add(star, new URL('../../plugins/tree-star/package.json', import.meta.url));
   }
 }
